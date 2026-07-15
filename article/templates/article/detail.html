@@ -1,0 +1,44 @@
+{% extends  'article/base.html' %}
+{% block content  %}
+
+
+
+
+<div class="container">
+    
+    <div class="row">
+        <div class="col-md-8">
+            <h3 class="mt-2 text-center">Detail article</h3>
+            <img src="{{article.image.url}}"  class="" alt="" style="max-width:1000px;">
+            <p class=" text-primary">{{article.title}}</p>
+            <p>{{article.desc}}</p>
+            <p>{{article.created_at}}</p>
+        </div>
+        <div class="col-md-4  ">
+           <h3 class="">LES Articles en relations</h3>
+           <div class="row  ">
+              {% for a in aer %}
+                    <div class="col-md-8">
+                        <img src="{{a.image.url}}" class="" alt="" style="max-width:200px;">
+                    </div>
+                    <div class="col-md-4 ">
+                        <p class="text-primary">{{a.title}}</p>
+                        <p>{{a.desc}}</p>
+                        <p>{{a.created.at}}</p>
+                        <p>{{a.update_at}}</p>
+
+                    </div>
+             {% endfor %}
+           </div>
+           
+           
+          
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+

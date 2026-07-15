@@ -1,0 +1,26 @@
+
+{% extends 'article/base.html' %}
+{% block content %}
+
+
+<div class="container">
+  <h2>liste des articles rechercher</h2>
+  {% for liste in liste_article %}
+  <div class="row">
+    
+    <div class="col-md-8">
+        <img src="{{liste.image.url}}" alt="">
+        <p class="text-primary"><strong>{{liste.title}}</strong></p> 
+        <P>{{liste.desc}}</P>
+    </div>
+    
+  </div>
+  {% endfor %}
+
+</div>
+{% endblock %}
+
+ 
+
+
+

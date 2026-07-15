@@ -1,0 +1,43 @@
+{% extends 'article/base.html' %}
+{%  block content %}
+
+
+<div class="row">
+  
+  <div class="col-md-12">
+    <h1 class="text-center">Bienvenue  dans notre blog</h1>
+    <div class="container-fluid " style="margin-top: 30px;">
+     
+      <div class="row ">
+        {% for a in article %}
+        <div class="col-md-3 mb-4">
+          <div class="card">
+            {% if a.image == "http://default"%}
+            <a href="{% url 'detail' a.id %}">
+              <img src="https://picsum.photos/seed/picsum/200/300" class="card-img-top" alt="{{a.title}}" style="height:200px"/>
+            </a>
+            {% else %}
+
+            <a href="{% url 'detail' a.id %}">
+              <img src="{{a.image.url}}" class="card-img-top" alt="{{a.title}}" style="height:200px;"/>
+            </a>
+            {% endif %}
+            
+            <div class="card-body">
+              <h5 class="card-title"><a href="{% url 'detail' a.id %}">{{a.title}}</a></h5>
+              <p class="card-text">{{a.desc}}</p>
+              <p class="card-text"> publier il y a {{a.created_at|timesince}}</p>
+              <p class="card-text">{{a.updated_at}}</p>
+              <a href="{% url 'detail' a.id %}" class="btn btn-primary" data-mdb-ripple-init>Lire la suite</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+     
+    </div>
+  </div>
+</div>
+
+{%  endblock %}
+
