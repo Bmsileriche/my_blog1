@@ -22,33 +22,3 @@ def compte_view(request):
 def logout_view(request):
     
     return redirect(request,"login/login.html")
-
-
-# Brouillon
-
-# def compte_view(request):
-#     if request.method == "POST":
-#         username = request.POST.get("username")
-#         email = request.POST.get("email")
-#         password = request.POST.get("password")
-        
-
-#         if password :
-#             return render(request, "compte/compte.html", {
-#                 "error": "Les mots de passe ne correspondent pas."
-#             })
-
-#         if User.objects.filter(username=username).exists():
-#             return render(request, "compte/compte.html", {
-#                 "error": "Ce nom d'utilisateur existe déjà."
-#             })
-
-#         User.objects.create_user(
-#             username=username,
-#             email=email,
-#             password=password
-#         )
-
-#         return redirect("login")
-
-#     return render(request, "compte/compte.html")
